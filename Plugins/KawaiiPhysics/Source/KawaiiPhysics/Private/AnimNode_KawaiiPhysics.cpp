@@ -353,6 +353,11 @@ void FAnimNode_KawaiiPhysics::EvaluateSkeletalControl_AnyThread(FComponentSpaceP
 		TeleportType = ETeleportType::None;
 		bInitPhysicsSettings = false;
 		bModifyBonesNeedsReinit = false;
+
+		// ORYO: the rebuild below reads BoneConstraintsData, which outside the editor is otherwise generated only in
+		// Initialize_AnyThread. Regenerate it so a BoneConstraintsDataAsset set at runtime (SetConstraintsDataAsset) applies.
+		// Upstream 1.22 re-applies changed limit assets itself (18f87c5, c5434e4): drop this when updating.
+		ApplyBoneConstraintDataAsset(BoneContainer);
 	}
 
 	if (SimulationSpace != LastSimulationSpace)
