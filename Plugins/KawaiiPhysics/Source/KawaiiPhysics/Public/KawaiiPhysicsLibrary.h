@@ -313,6 +313,21 @@ public:
 	{
 		KAWAIIPHYSICS_VALUE_GETTER(TObjectPtr<UKawaiiPhysicsLimitsDataAsset>, LimitsDataAsset);
 	}
+	
+	/** ConstraintsDataAsset */
+	UFUNCTION(BlueprintCallable, Category = "Kawaii Physics", meta=(BlueprintThreadSafe))
+	static FKawaiiPhysicsReference SetConstraintsDataAsset(const FKawaiiPhysicsReference& KawaiiPhysics,
+													  UKawaiiPhysicsBoneConstraintsDataAsset* BoneConstraintsDataAsset)
+	{
+		KAWAIIPHYSICS_VALUE_SETTER(TObjectPtr<UKawaiiPhysicsBoneConstraintsDataAsset>, BoneConstraintsDataAsset);
+	}
+
+	/** ConstraintsDataAsset */
+	UFUNCTION(BlueprintPure, Category = "Kawaii Physics", meta=(BlueprintThreadSafe))
+	static UKawaiiPhysicsBoneConstraintsDataAsset* GetLConstraintsDataAsset(const FKawaiiPhysicsReference& KawaiiPhysics)
+	{
+		KAWAIIPHYSICS_VALUE_GETTER(TObjectPtr<UKawaiiPhysicsBoneConstraintsDataAsset>, BoneConstraintsDataAsset);
+	}
 
 	/** Add ExternalForce With ExecResult */
 	UFUNCTION(BlueprintCallable, Category = "Kawaii Physics",
