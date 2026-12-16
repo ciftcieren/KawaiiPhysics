@@ -469,18 +469,29 @@ public:
 	{
 		KAWAIIPHYSICS_VALUE_GETTER(TObjectPtr<UKawaiiPhysicsLimitsDataAsset>, LimitsDataAsset);
 	}
-	
-	/** ConstraintsDataAsset */
+
+	/** ConstraintsDataAsset (ORYO: per-garment constraints on the same chains) */
 	UFUNCTION(BlueprintCallable, Category = "Kawaii Physics", meta=(BlueprintThreadSafe))
 	static FKawaiiPhysicsReference SetConstraintsDataAsset(const FKawaiiPhysicsReference& KawaiiPhysics,
-													  UKawaiiPhysicsBoneConstraintsDataAsset* BoneConstraintsDataAsset)
+	                                                       UKawaiiPhysicsBoneConstraintsDataAsset* BoneConstraintsDataAsset)
 	{
-		KAWAIIPHYSICS_VALUE_SETTER(TObjectPtr<UKawaiiPhysicsBoneConstraintsDataAsset>, BoneConstraintsDataAsset);
+		KawaiiPhysics.CallAnimNodeFunction<FAnimNode_KawaiiPhysics>(
+			TEXT("SetConstraintsDataAsset"),
+			[BoneConstraintsDataAsset](FAnimNode_KawaiiPhysics& InKawaiiPhysics) {
+				// Same as SetLimitsDataAsset: an unchanged value does nothing; a change rebuilds the constraints and the bones.
+				if (InKawaiiPhysics.BoneConstraintsDataAsset != BoneConstraintsDataAsset)
+				{
+					InKawaiiPhysics.BoneConstraintsDataAsset = BoneConstraintsDataAsset;
+					InKawaiiPhysics.RequestLimitAssetsReapply();
+					InKawaiiPhysics.RequestModifyBonesReinit();
+				}
+			});
+		return KawaiiPhysics;
 	}
 
 	/** ConstraintsDataAsset */
 	UFUNCTION(BlueprintPure, Category = "Kawaii Physics", meta=(BlueprintThreadSafe))
-	static UKawaiiPhysicsBoneConstraintsDataAsset* GetLConstraintsDataAsset(const FKawaiiPhysicsReference& KawaiiPhysics)
+	static UKawaiiPhysicsBoneConstraintsDataAsset* GetConstraintsDataAsset(const FKawaiiPhysicsReference& KawaiiPhysics)
 	{
 		KAWAIIPHYSICS_VALUE_GETTER(TObjectPtr<UKawaiiPhysicsBoneConstraintsDataAsset>, BoneConstraintsDataAsset);
 	}
